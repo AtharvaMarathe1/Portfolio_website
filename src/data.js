@@ -65,8 +65,8 @@ export const DATA = {
       featured: true,
       icon: '📚',
       title: 'Library Management System',
-      desc: 'Enterprise-grade library platform built with Spring Boot microservices. Utilises Eureka Server for service registration, Feign Client for inter-service communication, and Angular for a rich, responsive UI.',
-      tags: ['Spring Boot', 'Microservices', 'Eureka', 'Feign Client', 'Angular', 'Spring MVC'],
+      desc: 'Enterprise-grade library platform built with Spring Boot microservices. Utilises Eureka Server for service registration, Feign Client for inter-service communication, and React for a rich, responsive UI.',
+      tags: ['Spring Boot', 'Microservices', 'Eureka', 'Feign Client', 'React', 'Spring MVC'],
       github: 'https://github.com/AtharvaMarathe1/Library-Management-System-SpringBoot-',
       live: null,
       // Drop the two UI screenshots into /public/projects/ with these names.
@@ -144,7 +144,7 @@ export const DATA = {
     { icon: '🏆', name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', link: '/AWS Certified Solutions Architect - Associate certificate.pdf' },
     { icon: '☁️', name: 'Google Cloud Computing Foundation', issuer: 'Google Cloud', link: '#' },
     { icon: '🌐', name: 'Web-Verse: Web Development and Design', issuer: 'Android Club, VIT Chennai', link: null },
-    { icon: '🔐', name: 'Ethical Hacking', issuer: 'NPTEL', link: "C:/Users/athar/Downloads/AtharvaSSCCertificate.jpg" },
+    { icon: '🔐', name: 'Ethical Hacking', issuer: 'NPTEL', link: null },
   ],
 
   education: [
