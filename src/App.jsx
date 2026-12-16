@@ -23,9 +23,6 @@ function Footer() {
         <p>
           Designed &amp; built by {DATA.name} · {new Date().getFullYear()}
         </p>
-        <p className="footer-hint">
-          <kbd>Ctrl</kbd> <kbd>K</kbd> command menu · <kbd>T</kbd> theme · <kbd>1</kbd>–<kbd>6</kbd> sections
-        </p>
       </div>
     </footer>
   );

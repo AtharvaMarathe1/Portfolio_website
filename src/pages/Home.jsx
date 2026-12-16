@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { DATA } from '../data';
-import { GithubIcon, MailIcon, PhoneIcon, CodeIcon, CopyIcon, ArrowIcon } from '../icons';
-import { DotField, Typewriter, CountUp, SpotlightCard, useToast } from '../widgets';
+import { GithubIcon, MailIcon, PhoneIcon, CodeIcon, CopyIcon } from '../icons';
+import { DotField, Typewriter, SpotlightCard, useToast } from '../widgets';
 
 /* ═══════════════════════════════════════════════════════════
    HERO
@@ -77,31 +77,6 @@ function BioSection() {
           microservices to React frontends, all the way to AWS-deployed cloud
           solutions. Currently working at TCS.
         </p>
-        <div className="bio-hint">
-          Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search, or <kbd>1</kbd>–<kbd>6</kbd> to jump around.
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   STATS STRIP
-═══════════════════════════════════════════════════════════ */
-function StatsSection() {
-  return (
-    <section className="stats-section">
-      <div className="container">
-        <div className="stats-grid">
-          {DATA.stats.map((s) => (
-            <div className="stat reveal" key={s.label}>
-              <div className="stat-value">
-                <CountUp value={s.value} decimals={s.decimals || 0} suffix={s.suffix} />
-              </div>
-              <div className="stat-label">{s.label}</div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -334,16 +309,13 @@ function ProjectsSection() {
                         <span className="project-tag" key={t}>{t}</span>
                       ))}
                     </div>
-                    <div className="project-actions">
-                      <Link to={`/projects/${p.slug}`} className="arrow-link">
-                        Read case study <ArrowIcon />
-                      </Link>
-                      {p.live && (
+                    {p.live && (
+                      <div className="project-actions">
                         <a href={p.live} target="_blank" rel="noreferrer" className="arrow-link muted">
                           Live demo ↗
                         </a>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </SpotlightCard>
@@ -513,7 +485,6 @@ export default function Home() {
     <>
       <HeroSection />
       <BioSection />
-      <StatsSection />
       <CVSection />
       <SocialsSection />
       <StackSection />

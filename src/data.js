@@ -16,13 +16,6 @@ export const DATA = {
 
   roles: ['Full Stack Developer', 'Spring Boot Engineer', 'AWS Certified Architect', 'ML Tinkerer'],
 
-  stats: [
-    { value: 1, suffix: '+', label: 'Years building' },
-    { value: 5, suffix: '', label: 'Projects shipped' },
-    { value: 4, suffix: '', label: 'Certifications' },
-    { value: 8.15, suffix: '', label: 'CGPA @ VIT', decimals: 2 },
-  ],
-
   experience: [
     {
       role: 'Assistant Systems Engineer',
@@ -55,6 +48,12 @@ export const DATA = {
       title: 'Quantum-Enhanced Generative AI for Underwater Image Enhancement',
       desc: 'Developed a hybrid Quantum GAN combining quantum circuits and CNNs for underwater image enhancement. Integrated Cirq, SymPy, and PyTorch to build trainable quantum layers within an encoder-decoder generator. Implemented adversarial training using PyTorch Lightning, with MSE, L1, and VGG-based perceptual losses.',
       tags: ['Quantum Computing', 'GAN', 'PyTorch', 'Cirq', 'SymPy', 'PyTorch Lightning', 'CNN'],
+      highlights: [
+        'Hybrid Quantum GAN that combines quantum circuits with CNNs.',
+        'Trainable quantum layers inside an encoder–decoder generator, built with Cirq, SymPy and PyTorch.',
+        'Adversarial training pipeline using PyTorch Lightning.',
+        'MSE, L1 and VGG-based perceptual losses for sharper, more natural images.',
+      ],
       github: null,
       live: null,
     },
@@ -90,6 +89,12 @@ export const DATA = {
       title: 'AWS Cloud-Based Tic Tac Toe',
       desc: 'React application with full game logic, component-based architecture, and state management. Deployed via AWS S3 static hosting. Backend expansion underway with AWS Lambda & DynamoDB for multiplayer state sync.',
       tags: ['React', 'AWS S3', 'AWS Lambda', 'DynamoDB', 'Serverless'],
+      highlights: [
+        'Complete game logic with a component-based React architecture.',
+        'State management for turns, wins and draws.',
+        'Deployed as a static site on AWS S3.',
+        'Backend expansion underway with AWS Lambda and DynamoDB for multiplayer state sync.',
+      ],
       github: 'https://github.com/AtharvaMarathe1/tictac',
       live: null,
     },
@@ -101,6 +106,11 @@ export const DATA = {
       title: 'Weather App',
       desc: 'Real-time weather application built in JavaScript that fetches live weather data from external APIs, displaying temperature, humidity, and conditions for any location worldwide.',
       tags: ['JavaScript', 'REST API', 'HTML/CSS'],
+      highlights: [
+        'Fetches live weather data from external REST APIs.',
+        'Shows temperature, humidity and current conditions.',
+        'Search any location worldwide.',
+      ],
       github: 'https://github.com/AtharvaMarathe1/Weather',
       live: 'https://weather-nu-roan.vercel.app/',
     },
@@ -112,6 +122,11 @@ export const DATA = {
       title: 'URL Shortener',
       desc: 'A lightweight URL shortening service built with JavaScript. Converts long URLs into short, shareable links while tracking usage statistics.',
       tags: ['JavaScript', 'Node.js', 'REST API'],
+      highlights: [
+        'Turns long URLs into short, shareable links.',
+        'Tracks usage statistics for every link.',
+        'Lightweight JavaScript / Node.js service.',
+      ],
       github: 'https://github.com/AtharvaMarathe1/URL-shortner',
       live: null,
     },
