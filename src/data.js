@@ -14,6 +14,15 @@ export const DATA = {
   dob: '12 Sep 2003',
   location: 'Pune, India',
 
+  roles: ['Full Stack Developer', 'Spring Boot Engineer', 'AWS Certified Architect', 'ML Tinkerer'],
+
+  stats: [
+    { value: 1, suffix: '+', label: 'Years building' },
+    { value: 5, suffix: '', label: 'Projects shipped' },
+    { value: 4, suffix: '', label: 'Certifications' },
+    { value: 8.15, suffix: '', label: 'CGPA @ VIT', decimals: 2 },
+  ],
+
   experience: [
     {
       role: 'Assistant Systems Engineer',
@@ -39,6 +48,9 @@ export const DATA = {
 
   projects: [
     {
+      slug: 'quantum-gan',
+      category: 'AI / ML',
+      year: '2025',
       icon: '🔬',
       title: 'Quantum-Enhanced Generative AI for Underwater Image Enhancement',
       desc: 'Developed a hybrid Quantum GAN combining quantum circuits and CNNs for underwater image enhancement. Integrated Cirq, SymPy, and PyTorch to build trainable quantum layers within an encoder-decoder generator. Implemented adversarial training using PyTorch Lightning, with MSE, L1, and VGG-based perceptual losses.',
@@ -47,14 +59,33 @@ export const DATA = {
       live: null,
     },
     {
+      slug: 'library-management-system',
+      category: 'Backend',
+      year: '2025',
+      featured: true,
       icon: '📚',
       title: 'Library Management System',
       desc: 'Enterprise-grade library platform built with Spring Boot microservices. Utilises Eureka Server for service registration, Feign Client for inter-service communication, and Angular for a rich, responsive UI.',
       tags: ['Spring Boot', 'Microservices', 'Eureka', 'Feign Client', 'Angular', 'Spring MVC'],
       github: 'https://github.com/AtharvaMarathe1/Library-Management-System-SpringBoot-',
       live: null,
+      // Drop the two UI screenshots into /public/projects/ with these names.
+      images: [
+        { src: '/projects/libra-1.png', caption: 'Admin dashboard' },
+        { src: '/projects/libra-2.png', caption: 'Catalogue & circulation' },
+      ],
+      highlights: [
+        'Seven independently deployable services: Discovery (Eureka), API Gateway, Book, Library, Inventory, Circulation and User.',
+        'Spring Cloud Gateway with discovery-based dynamic routing and centralised CORS.',
+        'Feign clients for declarative service-to-service calls.',
+        'Admin UI for books, copies, libraries, members and borrow/return flows.',
+      ],
+      architecture: ['Admin UI', 'API Gateway', 'Eureka', 'Book', 'Library', 'Inventory', 'Circulation', 'User'],
     },
     {
+      slug: 'aws-tic-tac-toe',
+      category: 'Cloud',
+      year: '2024',
       icon: '🎮',
       title: 'AWS Cloud-Based Tic Tac Toe',
       desc: 'React application with full game logic, component-based architecture, and state management. Deployed via AWS S3 static hosting. Backend expansion underway with AWS Lambda & DynamoDB for multiplayer state sync.',
@@ -63,6 +94,9 @@ export const DATA = {
       live: null,
     },
     {
+      slug: 'weather-app',
+      category: 'Frontend',
+      year: '2024',
       icon: '🌤️',
       title: 'Weather App',
       desc: 'Real-time weather application built in JavaScript that fetches live weather data from external APIs, displaying temperature, humidity, and conditions for any location worldwide.',
@@ -71,6 +105,9 @@ export const DATA = {
       live: 'https://weather-nu-roan.vercel.app/',
     },
     {
+      slug: 'url-shortener',
+      category: 'Backend',
+      year: '2024',
       icon: '🔗',
       title: 'URL Shortener',
       desc: 'A lightweight URL shortening service built with JavaScript. Converts long URLs into short, shareable links while tracking usage statistics.',
@@ -104,7 +141,7 @@ export const DATA = {
   ],
 
   certifications: [
-    { icon: '🏆', name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', link: 'AWS Certified Solutions Architect - Associate certificate.pdf' },
+    { icon: '🏆', name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', link: '/AWS Certified Solutions Architect - Associate certificate.pdf' },
     { icon: '☁️', name: 'Google Cloud Computing Foundation', issuer: 'Google Cloud', link: '#' },
     { icon: '🌐', name: 'Web-Verse: Web Development and Design', issuer: 'Android Club, VIT Chennai', link: null },
     { icon: '🔐', name: 'Ethical Hacking', issuer: 'NPTEL', link: "C:/Users/athar/Downloads/AtharvaSSCCertificate.jpg" },
@@ -134,14 +171,15 @@ export const DATA = {
 
 /* ═══════════════════════════════════════════════════════════
    HOOK: Scroll Reveal
+   Watches every .reveal element, including ones mounted later
+   (route changes, project filters), and fades them in.
 ═══════════════════════════════════════════════════════════ */
 export function useScrollReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          // If the element is visible, or it's very close (like on a short page)
-          if (e.isIntersecting || e.intersectionRatio > 0) {
+          if (e.isIntersecting) {
             e.target.classList.add('visible');
             observer.unobserve(e.target);
           }
@@ -150,10 +188,8 @@ export function useScrollReveal() {
       { threshold: 0.1, rootMargin: '50px' }
     );
 
-    // Give React a tick to mount elements
-    const timer = setTimeout(() => {
-      document.querySelectorAll('.reveal').forEach((el) => {
-        // Also manually check if it's already in viewport to be safe
+    const scan = () => {
+      document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom >= 0) {
           el.classList.add('visible');
@@ -161,13 +197,15 @@ export function useScrollReveal() {
           observer.observe(el);
         }
       });
-    }, 100);
+    };
 
-    // Scroll to top on mount for new pages
-    window.scrollTo(0, 0);
+    const timer = setTimeout(scan, 60);
+    const mo = new MutationObserver(() => scan());
+    mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
+      mo.disconnect();
       clearTimeout(timer);
     };
   }, []);
