@@ -98,7 +98,7 @@ export function ScrollProgress() {
 /* ═══════════════════════════════════════════════════════════
    FLOATING NAVBAR with scroll-spy
 ═══════════════════════════════════════════════════════════ */
-export function Navbar({ onOpenPalette }) {
+export function Navbar() {
   const [dark, setDark] = useThemeContext();
   const [active, setActive] = useState('');
   const [scrolled, setScrolled] = useState(false);
@@ -150,10 +150,6 @@ export function Navbar({ onOpenPalette }) {
             </button>
           ))}
         </div>
-        <button className="navbar-icon-btn navbar-search" onClick={onOpenPalette} aria-label="Open command menu" title="Search (Ctrl K)">
-          <SearchIcon />
-          <kbd>Ctrl K</kbd>
-        </button>
         <button
           className="navbar-icon-btn theme-btn"
           onClick={() => setDark((d) => !d)}

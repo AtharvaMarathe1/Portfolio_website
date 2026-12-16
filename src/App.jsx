@@ -40,7 +40,7 @@ function Layout() {
     <div className="page-wrapper">
       <div className="grid-bg" />
       <ScrollProgress />
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <Navbar />
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
       <main>
         <Routes>
