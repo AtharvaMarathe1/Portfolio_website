@@ -12,6 +12,7 @@ export const SECTIONS = [
   { id: 'stack', label: 'Stack' },
   { id: 'work', label: 'Work' },
   { id: 'projects', label: 'Projects' },
+  { id: 'research', label: 'Research' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -268,7 +269,7 @@ export function CommandPalette({ open, setOpen }) {
         <div className="palette-footer">
           <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
           <span><kbd>↵</kbd> select</span>
-          <span><kbd>1</kbd>–<kbd>6</kbd> jump to section</span>
+          <span><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump to section</span>
         </div>
       </div>
     </div>
@@ -295,7 +296,7 @@ export function useShortcuts(setPaletteOpen) {
         setPaletteOpen(true);
       } else if (e.key.toLowerCase() === 't') {
         setDark((d) => !d);
-      } else if (/^[1-6]$/.test(e.key)) {
+      } else if (/^[1-9]$/.test(e.key) && SECTIONS[Number(e.key) - 1]) {
         goTo(SECTIONS[Number(e.key) - 1].id);
       }
     };

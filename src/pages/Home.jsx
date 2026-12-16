@@ -73,9 +73,10 @@ function BioSection() {
           {DATA.subtitle}
         </p>
         <p>
-          I build robust, scalable full-stack applications — from Spring Boot
-          microservices to React frontends, all the way to AWS-deployed cloud
-          solutions. Currently working at TCS.
+          I&rsquo;m a Systems Engineer at <strong>TCS</strong>, keeping live banking
+          systems running on the TCS BaNCS platform. Outside production support I build
+          scalable backends with Spring Boot microservices, React frontends, and
+          AWS-deployed cloud solutions.
         </p>
       </div>
     </section>
@@ -218,6 +219,7 @@ function WorkSection() {
                 </div>
                 <div className="work-role-meta">
                   <span>{exp.role.includes('Intern') ? 'Intern' : 'Full-time'}</span> | {exp.date}
+                  {exp.domain && <> | <span>{exp.domain}</span></>}
                   {exp.date.includes('Present') && <span className="work-now">● Now</span>}
                 </div>
                 <ul className="work-bullets">
@@ -334,12 +336,83 @@ function ProjectThumb({ src, alt }) {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   RESEARCH — publications & conference work
+═══════════════════════════════════════════════════════════ */
+function ResearchSection() {
+  return (
+    <>
+      <SectionHeading title="Research" subtitle="Publications & conference work" id="research" num="05" />
+      <section className="research-section">
+        <div className="container">
+          {DATA.publications.map((pub) => {
+            const Wrapper = pub.internal ? Link : 'a';
+            const linkProps = pub.internal
+              ? { to: pub.link }
+              : { href: pub.link, target: '_blank', rel: 'noreferrer' };
+            return (
+              <SpotlightCard className="pub-card reveal" key={pub.title}>
+                <div className="pub-top">
+                  <span className="pub-kind">{pub.kind}</span>
+                  <span className="pub-venue">{pub.venue}</span>
+                  <span className="pub-metric">{pub.metric}</span>
+                </div>
+                <h3 className="pub-title">
+                  <Wrapper {...linkProps} className="pub-title-link">
+                    {pub.title} <span className="pub-arrow">{pub.internal ? '→' : '↗'}</span>
+                  </Wrapper>
+                </h3>
+                <ul className="pub-points">
+                  {pub.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <div className="project-tags">
+                  {pub.tags.map((t) => (
+                    <span className="project-tag" key={t}>{t}</span>
+                  ))}
+                </div>
+              </SpotlightCard>
+            );
+          })}
+        </div>
+      </section>
+    </>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BEYOND CODE
+═══════════════════════════════════════════════════════════ */
+function BeyondSection() {
+  return (
+    <>
+      <SectionHeading title="Beyond code" subtitle="Languages, hobbies & other crafts" />
+      <section className="beyond-section">
+        <div className="container">
+          <div className="beyond-grid">
+            {DATA.beyond.map((b) => (
+              <div className="beyond-item reveal" key={b.title}>
+                <span className="beyond-icon">{b.icon}</span>
+                <div>
+                  <div className="beyond-title">{b.title}</div>
+                  <div className="beyond-value">{b.value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
    EDUCATION
 ═══════════════════════════════════════════════════════════ */
 function EducationSection() {
   return (
     <>
-      <SectionHeading title="Education" subtitle="Academic foundation" id="education" num="05" />
+      <SectionHeading title="Education" subtitle="Academic foundation" id="education" num="06" />
       <section className="education-section">
         <div className="container">
           {DATA.education.map((e) => (
@@ -417,7 +490,7 @@ function ContactSection() {
 
   return (
     <>
-      <SectionHeading title="Contact" subtitle="Get in touch" id="contact" num="06" />
+      <SectionHeading title="Contact" subtitle="Get in touch" id="contact" num="07" />
       <section className="contact-section">
         <div className="container">
           <p className="contact-desc reveal">
@@ -490,8 +563,10 @@ export default function Home() {
       <StackSection />
       <WorkSection />
       <ProjectsSection />
+      <ResearchSection />
       <EducationSection />
       <CertificationsSection />
+      <BeyondSection />
       <ContactSection />
     </>
   );

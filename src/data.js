@@ -6,24 +6,29 @@ import { useEffect } from 'react';
 export const DATA = {
   name: 'Atharva Marathe',
   initials: 'AM',
-  title: 'Full Stack Developer',
-  subtitle: 'Assistant Systems Engineer @ TCS | Spring Boot · React · AWS',
+  title: 'Systems Engineer',
+  subtitle: 'Systems Engineer @ TCS | AWS Certified | Cloud & Backend',
   email: 'apmarathe10@gmail.com',
   phone: '+91 8329632714',
   github: 'https://github.com/AtharvaMarathe1',
   dob: '12 Sep 2003',
   location: 'Pune, India',
 
-  roles: ['Full Stack Developer', 'Spring Boot Engineer', 'AWS Certified Architect', 'ML Tinkerer'],
+  roles: ['Systems Engineer', 'AWS Certified Architect', 'Cloud & Backend Developer', 'Full Stack Developer'],
 
   experience: [
     {
-      role: 'Assistant Systems Engineer',
+      role: 'Systems Engineer',
       company: 'Tata Consultancy Services (TCS) · Mumbai, India',
       date: 'Nov 2025 – Present',
       icon: '🏢',
-      bullets: ['Working on Spring Boot and Linux-based enterprise solutions'],
-      tags: ['Spring Boot', 'Linux', 'Microservices', 'Enterprise'],
+      domain: 'Banking & Finance',
+      bullets: [
+        'Support live production systems on the TCS BaNCS platform, handling overnight processing and interest calculation for a multinational banking client',
+        'Develop in-house React.js dashboards for monitoring and managing server environments',
+        'Work across Linux servers and databases, using SQL for data validation, investigation and troubleshooting of production issues',
+      ],
+      tags: ['TCS BaNCS', 'React.js', 'Linux', 'SQL', 'Banking & Finance'],
     },
     {
       role: 'Full Stack Development & AI Integration Intern',
@@ -80,6 +85,23 @@ export const DATA = {
         'Admin UI for books, copies, libraries, members and borrow/return flows.',
       ],
       architecture: ['Admin UI', 'API Gateway', 'Eureka', 'Book', 'Library', 'Inventory', 'Circulation', 'User'],
+    },
+    {
+      slug: 'secure-data-embedding',
+      category: 'Security',
+      year: '2024',
+      icon: '🔐',
+      title: 'Secure Data Embedding',
+      desc: 'A data embedding system using Center-Embedded Pixel Positioning (CEPP) that layers Caesar Cipher, AES encryption and multi-layer steganography to improve both data security and image quality. Presented at a Springer conference.',
+      tags: ['Steganography', 'AES', 'Caesar Cipher', 'CEPP', 'Image Processing'],
+      highlights: [
+        'Center-Embedded Pixel Positioning (CEPP) for hiding data inside images.',
+        'Caesar Cipher + AES encryption combined with multi-layer steganography.',
+        'Validated with PSNR, SSIM and entropy for high visual fidelity and secure communication.',
+        'Presented at a Springer conference.',
+      ],
+      github: null,
+      live: null,
     },
     {
       slug: 'aws-tic-tac-toe',
@@ -141,7 +163,12 @@ export const DATA = {
     {
       icon: '⚙️',
       title: 'Backend',
-      tags: ['Spring Boot', 'Spring MVC', 'Microservices', 'REST API', 'Feign Client', 'Eureka', 'Linux'],
+      tags: ['Spring', 'Spring Boot', 'Spring MVC', 'Microservices', 'REST API', 'Feign Client', 'Eureka'],
+    },
+    {
+      icon: '🗄️',
+      title: 'Systems & Data',
+      tags: ['Linux', 'SQL', 'TCS BaNCS', 'Production Support'],
     },
     {
       icon: '🎨',
@@ -151,8 +178,42 @@ export const DATA = {
     {
       icon: '🤖',
       title: 'AI / ML',
-      tags: ['TensorFlow', 'TFLite', 'PyTorch', 'CUDA', 'CNN'],
+      tags: ['PyTorch', 'CUDA', 'TensorFlow', 'TFLite', 'CNN', 'Transfer Learning'],
     },
+  ],
+
+  publications: [
+    {
+      title: 'CUDA-Accelerated Deep Learning Model for Alzheimer’s Disease Detection',
+      venue: 'IEEE Xplore · 2024 International Conference',
+      kind: 'Publication',
+      link: 'https://ieeexplore.ieee.org/document/10823113',
+      metric: '98% accuracy',
+      points: [
+        'Hybrid DenseNet201–VGG16 architecture with CUDA acceleration for Alzheimer’s classification on MRI scans.',
+        'GPU acceleration and transfer learning to significantly cut training and feature-extraction time.',
+      ],
+      tags: ['PyTorch', 'CUDA', 'DenseNet201', 'VGG16', 'Transfer Learning'],
+    },
+    {
+      title: 'Secure Data Embedding using CEPP',
+      venue: 'Springer Conference',
+      kind: 'Presentation',
+      link: '/projects/secure-data-embedding',
+      internal: true,
+      metric: 'PSNR · SSIM',
+      points: [
+        'Center-Embedded Pixel Positioning with Caesar Cipher, AES and multi-layer steganography.',
+        'Validated with PSNR, SSIM and entropy for visual fidelity and secure communication.',
+      ],
+      tags: ['Steganography', 'AES', 'Security'],
+    },
+  ],
+
+  beyond: [
+    { icon: '🗣️', title: 'Languages', value: 'English, German, Hindi, Marathi' },
+    { icon: '🎬', title: 'Video editing', value: 'Adobe Premiere Pro, After Effects' },
+    { icon: '🏸', title: 'Off the keyboard', value: 'Badminton, chess and music' },
   ],
 
   certifications: [
@@ -170,16 +231,10 @@ export const DATA = {
       year: '2021 – 2025 · Chennai',
     },
     {
-      degree: 'Higher Secondary Education (12th)',
+      degree: 'Higher Secondary Education (12th Class)',
       school: 'Maharashtra State Board',
       score: '88.00%',
       year: '2021 · Pune',
-    },
-    {
-      degree: 'Secondary Education (10th)',
-      school: 'Maharashtra State Board',
-      score: '84.40%',
-      year: '2019 · Pune',
     },
   ],
 };
